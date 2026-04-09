@@ -1,0 +1,41 @@
+[project]
+name = "insightinvest"
+version = "0.1.0"
+description = "Podcast-driven investor insight platform"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn>=0.30.0",
+  "pydantic>=2.8.0",
+  "sqlmodel>=0.0.22",
+  "feedparser>=6.0.11",
+  "httpx>=0.27.0",
+  "python-dateutil>=2.9.0",
+  "openai>=1.51.0"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+  "ruff>=0.6.0"
+]
+
+[project.scripts]
+insightinvest = "insightinvest.cli:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
